@@ -331,3 +331,10 @@ button.sidebar-email{background:none;text-align:left;cursor:pointer;width:100%}b
 @media(prefers-reduced-motion:reduce){.project-group,.project-group .project-open-button>svg{transition:none}}
 .project-group-summary{display:block;font-size:14px;line-height:1.65;color:#e5bacb;margin-top:12px}
 .project-group-cover>img{border-radius:6px}
+
+/* Project pages: one readable body size for every project's description text */
+.win-content .project-screen .telemetry-validation p,.win-content .project-screen .telemetry-scope,.win-content .project-screen .abort-text-intro,.win-content .project-screen .telemetry-report-grid li,.win-content .project-screen .telemetry-task-list li,.win-content .project-screen .telemetry-report li:not([class]){font-size:16px;line-height:1.75}
+.win-content .project-screen .telemetry-flow li{font-size:16px;line-height:1.7}
+.win-content .project-screen .dc-complexity td,.win-content .project-screen .dc-complexity th,.win-content .project-screen .telemetry-report dd{font-size:15px;line-height:1.65}
+.win-content .project-screen .dc-note,.win-content .project-screen .dc-match,.win-content .project-screen .abort-text-note{font-size:14px}
+.win-content .project-screen figcaption{font-size:14px;line-height:1.6}
