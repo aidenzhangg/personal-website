@@ -105,7 +105,7 @@ const PRESETS: { name: string; note: string; paths: Point[][] }[] = [
   { name: 'Crossing', note: 'D1 and D2 cross in the middle, so they come within 0 m of each other.', paths: [[[20, 20], [180, 180]], [[20, 180], [180, 20]], [[150, 100], [190, 60]]] },
   { name: 'Near miss', note: 'D1 and D2 fly parallel 6 m apart. They never cross, but they are too close at a 10 m separation.', paths: [[[20, 90], [180, 90]], [[20, 96], [180, 96]], [[40, 150], [160, 150]]] },
   { name: 'Hovering', note: 'D1 has no setpoints left, so it hovers. D2 flies 4 m past it.', paths: [[[100, 104]], [[20, 100], [180, 100]], [[100, 20], [100, 60]]] },
-  { name: 'Corner', note: 'D2 passes 7 m off the outside of D1\'s corner. Offset lines would miss this because the two lines at the bend never meet. The rounded band ends catch it.', paths: [[[40, 40], [120, 40], [120, 160]], [[125, 35], [175, 10]], [[30, 150], [70, 180]]] },
+  { name: 'Corner', note: 'D2 passes 7 m off the outside of D1\'s corner. The rounded band ends around each leg catch it.', paths: [[[40, 40], [120, 40], [120, 160]], [[125, 35], [175, 10]], [[30, 150], [70, 180]]] },
   { name: 'Shared boundary', note: 'D1 and D2 fly along the same line and overlap for 40 m.', paths: [[[100, 20], [100, 120]], [[100, 80], [100, 190]], [[30, 40], [60, 170]]] },
   { name: 'Far apart', note: 'Only D1 and D2 are close. Sweep and prune never compares the drones on the right with them.', paths: [[[10, 20], [60, 20], [70, 60]], [[20, 27], [50, 27]], [[150, 150], [190, 190], [160, 120]], [[150, 60], [190, 20]], [[120, 180], [140, 130]]] },
 ]
