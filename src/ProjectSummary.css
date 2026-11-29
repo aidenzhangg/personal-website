@@ -1,4 +1,4 @@
-.project-screen > .project-tldr {
+.project-screen > .project-overview {
   margin: 28px 0 32px;
   padding: 0;
   max-width: 76ch;
@@ -6,23 +6,23 @@
   border: 0;
   box-shadow: none;
 }
-.project-tldr h2 {
+.project-overview h2 {
   margin: 0 0 12px;
-  font-size: 24px;
+  font-size: 28px;
   font-weight: 650;
   letter-spacing: -0.4px;
   color: #d694b0;
 }
-.project-tldr p {
+.project-overview p {
   margin: 0;
-  font-size: 17px;
-  line-height: 1.85;
+  font-size: 19.5px;
+  line-height: 1.75;
   color: #e7dce3;
 }
 @media (max-width: 767px) {
-  .project-screen > .project-tldr { margin: 24px 0 28px; }
-  .project-tldr p { font-size: 16px; line-height: 1.8; }
+  .project-screen > .project-overview { margin: 24px 0 28px; }
+  .project-overview h2 { font-size: 24px; }
+  .project-overview p { font-size: 17.5px; line-height: 1.7; }
 }
 
 .project-screen > .project-tech-tiles { margin-bottom: 0; }
-@media (max-width: 767px) { .project-tldr h2 { font-size: 22px; } }
