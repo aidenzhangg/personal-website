@@ -1,7 +1,7 @@
 import './ProjectSummary.css'
 
 const summaries: Record<string, string> = {
-  'Computer Vision Food Recognition & Nutritional Analysis': 'Built a webcam nutrition app that identifies food with a fine-tuned YOLO model and reads nutrition facts aloud. Across five food categories, the detector reached 98% mAP50 on held-out validation and averaged 13.5 FPS.',
+  'Computer Vision Food Recognition & Nutritional Analysis': 'Built a webcam nutrition app that identifies food with a fine-tuned YOLO model and reads nutrition facts aloud. Across five food categories, the detector reached 98% mAP50 on held-out validation and averaged 27.5 FPS.',
   'ROS 2 Behaviour Tree Telemetry Reporter - WARG': 'Pilots can see which autonomy step a drone is running through compact state IDs sent over MAVROS and MAVLink. Simulation testing confirmed four mission states in Mission Planner, with updates on state changes and periodic retransmission.',
   'Multi-Drone Deconfliction - WARG': 'Built a module that checks WARG drones\' planned flight paths and reports every place two come closer than a minimum separation distance. Sweep and prune made it over 100× faster than brute force at 1,500 path segments (24 ms vs 2.7 s) with identical results, verified by 20 unit tests and 200 random scenarios, and it was merged into WARG\'s autonomy codebase.',
   'Emergency Abort System - WARG': 'A ground-station ABORT command interrupts the drone mission and requests LAND through a behaviour-tree check and MAVROS. Bench tests confirmed command reception and transition to AbortLand, but did not demonstrate a completed landing.',

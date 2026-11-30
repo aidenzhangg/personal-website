@@ -60,7 +60,7 @@ function DetectionFrame() {
     <text x="628" y="150" className="fv-drop" textAnchor="end">Pizza 38%</text>
     <text x="628" y="168" className="fv-drop" textAnchor="end">below 0.50, dropped</text>
 
-    <text x="14" y="30" className="fv-fps">FPS: 13.5</text>
+    <text x="14" y="30" className="fv-fps">FPS: 27.5</text>
   </svg>
 }
 

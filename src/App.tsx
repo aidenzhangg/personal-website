@@ -38,7 +38,7 @@ function readRoute() {
  return { tab, slug: tab === 'Projects' && projects.some(project => project.slug === slug) ? slug : null }
 }
 const projectOutcomes: Record<string, string> = {
- 'Computer Vision Food Recognition & Nutritional Analysis': '98% mAP50 on held-out validation / 13.5 FPS',
+ 'Computer Vision Food Recognition & Nutritional Analysis': '98% mAP50 on held-out validation / 27.5 FPS',
  'ROS 2 Behaviour Tree Telemetry Reporter - WARG': 'Four mission states verified in Mission Planner',
  'Multi-Drone Deconfliction - WARG': 'O(S log S + C) sweep matches brute force on 200 scenarios',
  'Emergency Abort System - WARG': 'ABORT reception and AbortLand transition bench-tested',
