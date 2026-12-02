@@ -139,9 +139,8 @@ function ProjectGrid({ onOpen, openGroup, onToggleGroup }: { onOpen: (slug: stri
  })}</div>
 }
 function TeamBadge({ name }: { name: string }) {
- const team = name.includes('WATonomous') ? 'WATonomous' : name.includes('WARG') ? 'WARG' : null
- if (!team) return null
- return <span className="team-logo-badge"><img src={team === 'WARG' ? '/icons/warg.png' : '/icons/watonomous.png'} alt="" width="36" height="28"/><span>{team}</span></span>
+ if (!name.includes('WARG')) return null
+ return <span className="team-logo-badge"><img src="/icons/warg.png" alt="" width="36" height="28"/><span>WARG</span></span>
 }
 function ProjectPreview({ title }: { title: string }) {
  if (title === 'Computer Vision Food Recognition & Nutritional Analysis') return <div className="project-image-space website-project-preview food-project-preview"><img src="/projects/food-health/food-health-checker.png" alt="Food Health Checker showing live egg detection and nutrition facts" width="1558" height="1010" loading="lazy"/></div>
