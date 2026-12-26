@@ -4,10 +4,11 @@ import './MotorControllerReport.css'
 const base = '/projects/motor-controller'
 
 const status = [
-  { name: 'Working on the board', role: 'Forward, reverse and stop commands over USB serial, with a faster spin at higher duty. 20 kHz PWM confirmed on a logic analyzer' },
+  { name: 'Speed control', role: 'Working with no load. In test runs at 30, 60, 120 and 180 RPM, the average speed was within 0.2 RPM of the target' },
+  { name: 'Encoder', role: '1,441 counts per turn of the output shaft, measured by counting 13 turns in a slow-motion video' },
+  { name: 'Motor drive', role: 'Forward, reverse and stop over USB serial, with the 20 kHz PWM confirmed on a logic analyzer' },
   { name: 'Automated checks', role: 'GitHub Actions builds the firmware and runs unit tests and a simulated board on every push' },
-  { name: 'In progress', role: 'The encoder wires are in place. Checking its readings and measuring the counts per turn come next' },
-  { name: 'Next', role: 'Tune PI speed control on the real motor, then compare it with open loop while lifting a known mass' },
+  { name: 'Next', role: 'Compare it with open loop while lifting a known mass, then position control and a timing check on the logic analyzer' },
 ]
 
 const parts = [
@@ -24,8 +25,15 @@ function Photo({ file, alt, caption, width, height }: { file: string; alt: strin
 export function MotorControllerReport() {
   return <section className="telemetry-report motor-report" aria-label="DC motor controller project report">
     <section className="project-photo-section project-media-section" aria-label="Motor controller media">
+      <h2>Speed control demo</h2>
+      <figure className="project-media-figure">
+        <video controls muted loop playsInline preload="none" width={1280} height={720} poster={`${base}/speed-control-poster.jpg`} aria-label="The motor turning a small tape flag at 30 RPM twice, then at 120 RPM"><source src={`${base}/speed-control-demo.mp4`} type="video/mp4"/>Your browser does not support this video. <a href={`${base}/speed-control-demo.mp4`}>Open the demo clip</a></video>
+        <figcaption>The tuned controller running the motor at 30 RPM twice, then at 120 RPM. The tape flag shows the shaft turning</figcaption>
+      </figure>
+      <h2>Tuning on the real motor</h2>
+      <Photo file="speed-tuning.png" alt="Two graphs of motor speed against time for steps to 30 and 120 RPM. The tuned controller reaches each target sooner than the starting gains, and does not overshoot at 30 RPM" caption="Measured speed before and after tuning, with no load. The 30 RPM graph shows the worse of two runs with the starting gains" width={1430} height={559}/>
       <h2>The hardware</h2>
-      <Photo file="full-setup.jpg" alt="Raspberry Pi Pico 2 and a red TB6612FNG motor driver on a breadboard, wired to a small gear motor with an encoder and a holder with four AA batteries" caption="The full setup with the encoder wires added: Pico 2 and motor driver on the breadboard, N20 motor on the right, and a separate battery supply" width={1430} height={1430}/>
+      <Photo file="full-setup.jpg" alt="Raspberry Pi Pico 2 and a red TB6612FNG motor driver on a breadboard, wired to a small gear motor with an encoder and a holder with four AA batteries" caption="The full setup: Pico 2 and motor driver on the breadboard, N20 motor on the right, and a separate battery supply" width={1430} height={1430}/>
       <h2>Checking the PWM signal</h2>
       <Photo file="pwm-20khz.png" alt="PulseView logic analyzer capture of a square wave that repeats every 50 microseconds and is high for half of each cycle" caption="Logic analyzer capture at 50% duty. Each cycle takes 50 µs, which is 20 kHz" width={991} height={235}/>
     </section>
@@ -33,9 +41,11 @@ export function MotorControllerReport() {
     <section className="telemetry-validation"><h2>Where it stands</h2><dl className="bedside-parts motor-table">{status.map(item => <div key={item.name}><dt>{item.name}</dt><dd>{item.role}</dd></div>)}</dl></section>
     <section className="telemetry-validation"><h2>Parts</h2><dl className="bedside-parts motor-table">{parts.map(item => <div key={item.name}><dt>{item.name}</dt><dd>{item.role}</dd></div>)}</dl></section>
 
-    <section className="telemetry-validation"><h2>How it will hold a speed</h2><ol className="telemetry-flow">
+    <section className="telemetry-validation"><h2>How it holds a speed</h2><ol className="telemetry-flow">
       <li>A target speed is sent over USB serial</li><li>The encoder counts how far the motor shaft has turned</li><li>1,000 times a second, the firmware compares the measured speed with the target</li><li>A PI controller works out how much power to add or remove</li><li>The PWM output changes and the motor driver applies it to the motor</li>
     </ol></section>
+
+    <section className="telemetry-validation"><h2>Choosing the settings from data</h2><p>The firmware works out speed by counting encoder pulses over a short window. On one recording at about 49 RPM, a 20 ms window halved the jumpiness of a 10 ms window, from 1.9 to 1.0 RPM, for about 5 ms of extra delay, so I use 20 ms. I then compared four pairs of PI gains over 19 short runs. Weaker gains sometimes left the motor stuck at the start of a 30 RPM run, and it overshot once it broke free. The pair I kept started cleanly five times out of five, and it cut the 2% settling time at 120 RPM from 0.85 s to 0.31 s.</p></section>
 
     <section className="telemetry-validation"><h2>Finding out why the motor would not spin</h2><p>The motor stayed still the first time I sent it a command. Connecting the batteries straight to the motor also failed, which ruled out the code and the driver. The motor then moved on a single AA cell, and it ran from the full battery holder once the wires were joined directly. That left the taped joins on the motor's very thin wires. Wedging each wire into the breadboard hole beside a jumper pin fixed it without soldering.</p></section>
   </section>
