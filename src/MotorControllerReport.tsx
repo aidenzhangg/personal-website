@@ -6,7 +6,7 @@ const base = '/projects/motor-controller'
 const status = [
   { name: 'Working on the board', role: 'Forward, reverse and stop commands over USB serial, with a faster spin at higher duty. 20 kHz PWM confirmed on a logic analyzer' },
   { name: 'Automated checks', role: 'GitHub Actions builds the firmware and runs unit tests and a simulated board on every push' },
-  { name: 'In progress', role: 'Wiring the encoder and measuring its counts per turn' },
+  { name: 'In progress', role: 'The encoder wires are in place. Checking its readings and measuring the counts per turn come next' },
   { name: 'Next', role: 'Tune PI speed control on the real motor, then compare it with open loop while lifting a known mass' },
 ]
 
@@ -25,7 +25,7 @@ export function MotorControllerReport() {
   return <section className="telemetry-report motor-report" aria-label="DC motor controller project report">
     <section className="project-photo-section project-media-section" aria-label="Motor controller media">
       <h2>The hardware</h2>
-      <Photo file="breadboard-setup.jpg" alt="Raspberry Pi Pico 2 and a red TB6612FNG motor driver on a breadboard, wired to a small gear motor and a black battery holder" caption="The Pico 2, motor driver, N20 motor and battery holder during early wiring" width={1470} height={1080}/>
+      <Photo file="full-setup.jpg" alt="Raspberry Pi Pico 2 and a red TB6612FNG motor driver on a breadboard, wired to a small gear motor with an encoder and a holder with four AA batteries" caption="The full setup with the encoder wires added: N20 motor on the left, driver and Pico 2 on the breadboard, and a separate battery supply" width={1580} height={1430}/>
       <h2>Checking the PWM signal</h2>
       <Photo file="pwm-20khz.png" alt="PulseView logic analyzer capture of a square wave that repeats every 50 microseconds and is high for half of each cycle" caption="Logic analyzer capture at 50% duty. Each cycle takes 50 µs, which is 20 kHz" width={991} height={235}/>
     </section>
