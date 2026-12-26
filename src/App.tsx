@@ -45,7 +45,7 @@ const projectOutcomes: Record<string, string> = {
  'Emergency Abort System - WARG': 'ABORT reception and AbortLand transition bench-tested',
  'Recall - AI Study Assistant Chrome Extension': 'Full-stack study app with AI hints, focus tracking and site blocking',
  'Autonomous Robot Navigation & LiDAR Mapping - WATonomous': 'LiDAR mapping and obstacle navigation in simulation',
- 'Closed-Loop DC Motor Controller': 'In progress: PI speed control tuned on the real motor, settling at 120 RPM in 0.31 s',
+ 'Closed-Loop DC Motor Controller': 'Holds a motor at the speed you ask for, settling at 120 RPM in 0.31 s with no load',
  'Bedside Patient Monitoring System': 'Live BPM display that clears when a finger is removed',
  'IMU Exercise Band': 'Wearable that streams joint angle and heart rate at 20 Hz to count reps, flag short reps and coach cardio zones',
 }
