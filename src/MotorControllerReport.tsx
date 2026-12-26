@@ -25,7 +25,7 @@ export function MotorControllerReport() {
   return <section className="telemetry-report motor-report" aria-label="DC motor controller project report">
     <section className="project-photo-section project-media-section" aria-label="Motor controller media">
       <h2>The hardware</h2>
-      <Photo file="full-setup.jpg" alt="Raspberry Pi Pico 2 and a red TB6612FNG motor driver on a breadboard, wired to a small gear motor with an encoder and a holder with four AA batteries" caption="The full setup with the encoder wires added: N20 motor on the left, driver and Pico 2 on the breadboard, and a separate battery supply" width={1580} height={1430}/>
+      <Photo file="full-setup.jpg" alt="Raspberry Pi Pico 2 and a red TB6612FNG motor driver on a breadboard, wired to a small gear motor with an encoder and a holder with four AA batteries" caption="The full setup with the encoder wires added: Pico 2 and motor driver on the breadboard, N20 motor on the right, and a separate battery supply" width={1430} height={1430}/>
       <h2>Checking the PWM signal</h2>
       <Photo file="pwm-20khz.png" alt="PulseView logic analyzer capture of a square wave that repeats every 50 microseconds and is high for half of each cycle" caption="Logic analyzer capture at 50% duty. Each cycle takes 50 µs, which is 20 kHz" width={991} height={235}/>
     </section>
