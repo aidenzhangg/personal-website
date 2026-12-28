@@ -7,9 +7,11 @@ const status = [
   { name: 'Speed control', role: 'Working with no load. In test runs at 30, 60, 120 and 180 RPM, the average speed was within 0.2 RPM of the target' },
   { name: 'Encoder', role: '1,441 counts per turn of the output shaft, measured by counting 13 turns in a slow-motion video' },
   { name: 'Top speed', role: '313 RPM at full power with no load, on four AA batteries' },
+  { name: 'Speed reading', role: 'Jumps by about 1.0 RPM with the 20 ms window, compared with 15.4 RPM using a 1 ms window, measured at about 49 RPM' },
+  { name: 'Load test', role: 'In progress. With fixed power, the motor slowed from about 121 to 97.5 RPM while lifting a small bag of coins. The same lift with the controller is next' },
   { name: 'Motor drive', role: 'Forward, reverse and stop over USB serial, with the 20 kHz PWM confirmed on a logic analyzer' },
   { name: 'Automated checks', role: 'GitHub Actions builds the firmware and runs unit tests and a simulated board on every push' },
-  { name: 'Next', role: 'Compare it with open loop while lifting a known mass, then position control and a timing check on the logic analyzer' },
+  { name: 'Next', role: 'Lift the same bag with the controller, check the loop timing on a logic analyzer, then add position control' },
 ]
 
 const parts = [
@@ -38,6 +40,8 @@ export function MotorControllerReport() {
         <video controls muted loop playsInline preload="none" width={1280} height={720} poster={`${base}/speed-sweep-poster.jpg`} aria-label="The motor turning a tape flag faster and faster as its power is raised in steps"><source src={`${base}/speed-sweep-demo.mp4`} type="video/mp4"/>Your browser does not support this video. <a href={`${base}/speed-sweep-demo.mp4`}>Open the top speed clip</a></video>
         <figcaption>Fixed power raised in steps up to 100%, with no speed control. With no load, the motor reached 313 RPM</figcaption>
       </figure>
+      <h2>First lift, without speed control</h2>
+      <Photo file="first-lift.png" alt="Graph of motor speed against time. The speed reaches about 121 RPM, falls to 23 RPM when the thread goes tight, then stays near 97 RPM" caption="One early run at a fixed 38.5% power, lifting a small bag of coins that has not been weighed yet. The motor never got back up to speed, which is the problem the controller is meant to solve" width={1200} height={624}/>
       <h2>The hardware</h2>
       <Photo file="full-setup.jpg" alt="Raspberry Pi Pico 2 and a red TB6612FNG motor driver on a breadboard, wired to a small gear motor with an encoder and a holder with four AA batteries" caption="The full setup: Pico 2 and motor driver on the breadboard, N20 motor on the right, and a separate battery supply" width={1430} height={1430}/>
       <h2>Checking the PWM signal</h2>
