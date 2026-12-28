@@ -6,6 +6,7 @@ const base = '/projects/motor-controller'
 const status = [
   { name: 'Speed control', role: 'Working with no load. In test runs at 30, 60, 120 and 180 RPM, the average speed was within 0.2 RPM of the target' },
   { name: 'Encoder', role: '1,441 counts per turn of the output shaft, measured by counting 13 turns in a slow-motion video' },
+  { name: 'Top speed', role: '313 RPM at full power with no load, on four AA batteries' },
   { name: 'Motor drive', role: 'Forward, reverse and stop over USB serial, with the 20 kHz PWM confirmed on a logic analyzer' },
   { name: 'Automated checks', role: 'GitHub Actions builds the firmware and runs unit tests and a simulated board on every push' },
   { name: 'Next', role: 'Compare it with open loop while lifting a known mass, then position control and a timing check on the logic analyzer' },
@@ -32,6 +33,11 @@ export function MotorControllerReport() {
       </figure>
       <h2>Tuning on the real motor</h2>
       <Photo file="speed-tuning.png" alt="Two graphs of motor speed against time for steps to 30 and 120 RPM. The tuned controller reaches each target sooner than the starting gains, and does not overshoot at 30 RPM" caption="Measured speed before and after tuning, with no load. The 30 RPM graph shows the worse of two runs with the starting gains" width={1430} height={559}/>
+      <h2>Top speed test</h2>
+      <figure className="project-media-figure">
+        <video controls muted loop playsInline preload="none" width={1280} height={720} poster={`${base}/speed-sweep-poster.jpg`} aria-label="The motor turning a tape flag faster and faster as its power is raised in steps"><source src={`${base}/speed-sweep-demo.mp4`} type="video/mp4"/>Your browser does not support this video. <a href={`${base}/speed-sweep-demo.mp4`}>Open the top speed clip</a></video>
+        <figcaption>Fixed power raised in steps up to 100%, with no speed control. With no load, the motor reached 313 RPM</figcaption>
+      </figure>
       <h2>The hardware</h2>
       <Photo file="full-setup.jpg" alt="Raspberry Pi Pico 2 and a red TB6612FNG motor driver on a breadboard, wired to a small gear motor with an encoder and a holder with four AA batteries" caption="The full setup: Pico 2 and motor driver on the breadboard, N20 motor on the right, and a separate battery supply" width={1430} height={1430}/>
       <h2>Checking the PWM signal</h2>
