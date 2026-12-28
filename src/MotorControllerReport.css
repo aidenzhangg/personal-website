@@ -2,3 +2,4 @@
 .bedside-parts.motor-table div{font-size:16.5px}
 .motor-report .telemetry-validation p,.motor-report ul,.motor-report .telemetry-flow li{font-size:16px}
 .motor-report .project-media-figure video{height:auto;min-height:0;aspect-ratio:16/9;max-height:none}
+.motor-report .motor-result-note{font-size:16px;line-height:1.8;max-width:76ch;margin:0 0 28px}
