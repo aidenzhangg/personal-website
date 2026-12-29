@@ -3,18 +3,6 @@ import './MotorControllerReport.css'
 
 const base = '/projects/motor-controller'
 
-const status = [
-  { name: 'Speed control', role: 'Working with no load. In test runs at 30, 60, 120 and 180 RPM, the average speed was within 0.2 RPM of the target' },
-  { name: 'Encoder', role: '1,441 counts per turn of the output shaft, measured by counting 13 turns in a slow-motion video' },
-  { name: 'Top speed', role: '313 RPM at full power with no load, on four AA batteries' },
-  { name: 'Speed reading', role: 'Jumps by about 1.0 RPM with the 20 ms window, compared with 15.4 RPM using a 1 ms window, measured at about 49 RPM' },
-  { name: 'Loop timing', role: 'Runs every 1 ms, varying by about 0.1 µs. The control code takes 1.65 µs, or about 12 µs with logging on, measured with the motor not turning' },
-  { name: 'Load test', role: 'In progress. With fixed power, the motor slowed from about 121 to 97.5 RPM while lifting about 22 g, a drop of about 20%. The same lift with the controller is next' },
-  { name: 'Motor drive', role: 'Forward, reverse and stop over USB serial, with the 20 kHz PWM confirmed on a logic analyzer' },
-  { name: 'Automated checks', role: 'GitHub Actions builds the firmware and runs unit tests and a simulated board on every push' },
-  { name: 'Next', role: 'Lift the same bag with the controller, repeat the timing check with the motor turning, then add position control' },
-]
-
 const parts = [
   { name: 'Board', role: 'Raspberry Pi Pico 2 (RP2350), programmed in C with the Pico SDK' },
   { name: 'Motor driver', role: 'TB6612FNG H-bridge' },
@@ -57,7 +45,7 @@ export function MotorControllerReport() {
       <p className="motor-result-note">The Pico controls the motor's power by switching it on and off very quickly. The longer it stays on in each cycle, the more power the motor gets. I chose 20 kHz because it is around the limit of human hearing, so the motor does not whine. This recording shows that the pin really does switch at that rate.</p>
     </section>
 
-    <section className="telemetry-validation"><h2>Where it stands</h2><dl className="bedside-parts motor-table">{status.map(item => <div key={item.name}><dt>{item.name}</dt><dd>{item.role}</dd></div>)}</dl></section>
+    <section className="telemetry-validation"><h2>Where it stands</h2><p>Speed control works with no load. In test runs at 30, 60, 120 and 180 RPM, the average speed was within 0.2 RPM of the target. The motor runs forward, reverse and stop from USB serial commands, and the encoder gives 1,441 counts per turn of the output shaft, which I measured by counting 13 turns in a slow-motion video. GitHub Actions builds the firmware and runs the unit tests and a simulated board on every push.</p><p>The load test is still in progress. Next I will lift the same bag with the controller, repeat the timing check with the motor turning, and then add position control.</p></section>
     <section className="telemetry-validation"><h2>Parts</h2><dl className="bedside-parts motor-table">{parts.map(item => <div key={item.name}><dt>{item.name}</dt><dd>{item.role}</dd></div>)}</dl></section>
 
     <section className="telemetry-validation"><h2>How it holds a speed</h2><ol className="telemetry-flow">
