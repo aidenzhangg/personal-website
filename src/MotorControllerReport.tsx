@@ -8,10 +8,11 @@ const status = [
   { name: 'Encoder', role: '1,441 counts per turn of the output shaft, measured by counting 13 turns in a slow-motion video' },
   { name: 'Top speed', role: '313 RPM at full power with no load, on four AA batteries' },
   { name: 'Speed reading', role: 'Jumps by about 1.0 RPM with the 20 ms window, compared with 15.4 RPM using a 1 ms window, measured at about 49 RPM' },
+  { name: 'Loop timing', role: 'Runs every 1 ms, varying by about 0.1 µs. The control code takes 1.65 µs, or about 12 µs with logging on, measured with the motor not turning' },
   { name: 'Load test', role: 'In progress. With fixed power, the motor slowed from about 121 to 97.5 RPM while lifting about 22 g, a drop of about 20%. The same lift with the controller is next' },
   { name: 'Motor drive', role: 'Forward, reverse and stop over USB serial, with the 20 kHz PWM confirmed on a logic analyzer' },
   { name: 'Automated checks', role: 'GitHub Actions builds the firmware and runs unit tests and a simulated board on every push' },
-  { name: 'Next', role: 'Lift the same bag with the controller, check the loop timing on a logic analyzer, then add position control' },
+  { name: 'Next', role: 'Lift the same bag with the controller, repeat the timing check with the motor turning, then add position control' },
 ]
 
 const parts = [
@@ -45,6 +46,8 @@ export function MotorControllerReport() {
       <p className="motor-result-note">The motor reached about 121 RPM while the thread was loose. When the thread went tight, the speed dropped to 23 RPM and then settled at 97.5 RPM, about 20% slower, for the rest of the lift. The power was fixed, so nothing made up for the extra work. A PI controller should notice that error and add power until the speed is back on target, and that is the next test. This is one early run with only about 0.2 s at full speed before the load, so I will repeat it.</p>
       <h2>The hardware</h2>
       <Photo file="full-setup.jpg" alt="Raspberry Pi Pico 2 and a red TB6612FNG motor driver on a breadboard, wired to a small gear motor with an encoder and a holder with four AA batteries" caption="The full setup: Pico 2 and motor driver on the breadboard, N20 motor on the right, and a separate battery supply" width={1430} height={1430}/>
+      <h2>Checking the loop timing</h2>
+      <Photo file="loop-timing.png" alt="Logic analyzer capture with a short pulse once every millisecond" caption="A pin goes high while the control code runs, so each pulse is one run. They are 1 ms apart and take about 12 µs here with logging on, or 1.65 µs with it off. The controller was running, but the motor was not turning" width={944} height={95}/>
       <h2>Checking the PWM signal</h2>
       <Photo file="pwm-20khz.png" alt="PulseView logic analyzer capture of a square wave that repeats every 50 microseconds and is high for half of each cycle" caption="Logic analyzer capture at 50% duty. Each cycle takes 50 µs, which is 20 kHz" width={991} height={235}/>
     </section>
