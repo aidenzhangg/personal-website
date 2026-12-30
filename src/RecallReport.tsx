@@ -6,14 +6,14 @@ const shots = [
   { file: '03-notes.png', title: 'Notes', caption: 'Paste notes or import a PDF, TXT or Markdown file. PDFs are read in the browser with pdf.js' },
   { file: '04-practice-question.png', title: 'Practice', caption: 'Questions are written from the notes and marked as soon as you answer. Only first tries count' },
   { file: '05-flashcards.png', title: 'Flashcards', caption: 'Flip a card, then mark it Got it or Still learning. Missed cards come back in their own round' },
-  { file: '02-recall-ai.png', title: 'Recall AI chat', caption: 'Answers show the note lines they used, plus search links to keep researching. Shown in guest mode, where it searches the notes without the AI' },
+  { file: '02-recall-ai.png', title: 'Recall AI chat', caption: 'Answers show the notes they used, plus search links to keep researching. Shown in guest mode, where it searches the notes by keyword without the AI' },
   { file: '06-focus-running.png', title: 'Focus timer', caption: 'Starting a session locks the site blocker on until it ends. Camera focus can pause the timer when you look away' },
   { file: '07-block-sites.png', title: 'Website blocking', caption: 'Block a domain and its subdomains. During a focus session, sites can be added but not removed' },
 ]
 
 const features = [
   ['Notes and PDFs', 'Paste notes or import TXT, Markdown and PDF files, including past papers. PDFs are read in reading order, with a warning for pages that have no selectable text.'],
-  ['Recall AI chat', 'Ask about your notes and paste screenshots straight into the chat with Ctrl+V. Answers show the note lines they used.'],
+  ['Recall AI chat', 'Ask about your notes in your own words, add notes or PDFs from the chat, and paste screenshots with Ctrl+V. Answers cite the notes they used.'],
   ['Hints, not answers', 'On a quiz question the AI gives three hints that get closer each time. A reply that would give away the answer is thrown out, and there is no setting to turn this off.'],
   ['Quizzes and flashcards', 'Multiple choice, fill in the blank, long answer or mixed, written from the meaning of your notes, plus flashcards with a missed-card round.'],
   ['Review scheduling', 'Missed passages come back first, and a later review is scheduled after a correct answer. This is rule-based, not a trained model.'],
@@ -27,17 +27,18 @@ const features = [
 const stack = [
   ['Extension', 'React 19, TypeScript, Vite, Chrome Manifest V3 (side panel, storage, declarativeNetRequest, identity)'],
   ['AI', 'A Supabase Edge Function (Deno) calling Groq: gpt-oss-120b for text and a vision model for screenshots, with Chrome\'s on-device Gemini Nano and rule-based code as fallbacks'],
+  ['Notes search (RAG)', 'gte-small embeddings made in a second Edge Function and stored with pgvector, merged with keyword search by reciprocal rank fusion'],
   ['Accounts and data', 'Supabase Auth (email and Google), PostgreSQL with row-level security'],
   ['Google sign-in', 'An OAuth 2.0 client connected to Supabase and Chrome\'s identity API'],
   ['Computer vision', 'MediaPipe Face Landmarker running as WebAssembly in the browser'],
   ['Files', 'pdf.js to read PDFs and jsPDF to write them, both in the browser'],
   ['Backend', 'Java 21, Spring Boot, JDBC with HikariCP, PDFBox, Maven, PostgreSQL'],
-  ['Testing and CI', '60 Node tests and 36 JUnit tests, ESLint and GitHub Actions on every push'],
+  ['Testing and CI', '91 Node tests and 36 JUnit tests, ESLint and GitHub Actions on every push'],
 ]
 
 const security = [
   ['Parameterized SQL', 'Every query in the Java backend goes through JDBC with ? placeholders, so user input is always sent as data and never pasted into SQL text. This blocks SQL injection.'],
-  ['Row-level security', 'Each PostgreSQL table checks auth.uid() = user_id on every select, insert, update and delete. Even with a valid key, one user cannot read or change another user\'s notes.'],
+  ['Row-level security', 'The table that holds notes and progress checks auth.uid() = user_id on every select, insert, update and delete. The search index and usage counter cannot be read directly at all, only through functions that work on the signed-in user\'s own rows.'],
   ['No API key in the extension', 'The Groq key lives only as a Supabase secret. The extension calls an Edge Function, which checks the user\'s sign-in token and turns away guests. The production build refuses to include an AI key.'],
   ['Rate limits and size limits', 'Each account gets 200 AI requests per day, counted by a SECURITY DEFINER function with a pinned search_path and a hard cap of 1000, so calling it directly cannot raise the limit. Oversized requests and pictures are refused with 413.'],
   ['Input checks', 'Images must be well-formed JPEG, PNG or WebP data URLs and are only accepted in user messages, at most three per request. Saved progress is capped at 8 MB per account.'],
@@ -60,11 +61,23 @@ export function RecallReport() {
     </section>
 
     <section className="telemetry-validation"><h2>Implementation and validation</h2>
-      <p>The project has 96 automated tests: 60 Node tests for extension logic and 36 JUnit tests for the Java backend. Practice supports four question types, and the AI gateway enforces a 200-request daily limit per user while keeping the provider key entirely on the server.</p>
-      <p>PostgreSQL row-level security covers all four database operations: select, insert, update and delete. The Java backend uses parameterized SQL and PBKDF2 password hashing with 210,000 iterations. For camera focus, 478 MediaPipe face landmarks feed four attention states, using yaw and pitch thresholds of 0.2 and 0.24 alongside blink scores.</p>
+      <p>The project has 127 automated tests: 91 Node tests for extension logic and 36 JUnit tests for the Java backend. Practice supports four question types, and the AI gateway enforces a 200-request daily limit per user while keeping the provider key entirely on the server.</p>
+      <p>PostgreSQL row-level security covers all four operations on saved notes and progress: select, insert, update and delete. The Java backend uses parameterized SQL and PBKDF2 password hashing with 210,000 iterations. For camera focus, 478 MediaPipe face landmarks feed four attention states, using yaw and pitch thresholds of 0.2 and 0.24 alongside blink scores.</p>
     </section>
 
     <section className="telemetry-validation"><h2>Features</h2><dl className="recall-features">{features.map(([name, text]) => <div key={name}><dt>{name}</dt><dd>{text}</dd></div>)}</dl></section>
+
+    <section className="telemetry-validation"><h2>How the notes search works</h2>
+      <p>Recall AI answers with retrieval-augmented generation (RAG): it finds the parts of the notes that fit a question, then gives only those to the model. The first version matched keywords, so "how do plants make their own food?" missed a note about photosynthesis. Now it also searches by meaning.</p>
+      <ul className="telemetry-task-list">
+        <li><strong>Splitting:</strong> notes are cut into pieces of a few sentences at paragraph and page breaks. After an edit, only the pieces that changed are processed again.</li>
+        <li><strong>Two searches:</strong> embeddings find notes that mean the same thing in different words, and keywords catch exact terms and formulas. Reciprocal rank fusion merges the two lists by position, because their scores are not comparable.</li>
+        <li><strong>Follow-ups:</strong> "why does that happen?" is searched together with the question before it.</li>
+        <li><strong>Citations:</strong> the model cites the notes it used, and Recall removes any citation to a note that does not exist. Pieces that score too low are left out, so an unrelated question shows no source.</li>
+        <li><strong>Fallback:</strong> guests, and anyone whose search request fails, still get the keyword search.</li>
+      </ul>
+      <p>I compared both versions on a test set of 22 questions, most of them worded differently from the notes. The right note was in the top three for 22 of 22, up from 6 of 22 with keywords alone, and five off-topic questions correctly found nothing. The set is small and favours reworded questions, so it shows what changed rather than accuracy in everyday use.</p>
+    </section>
 
     <section className="project-photo-section project-media-section" aria-label="Camera focus demo"><h2>Interactive camera focus demo</h2>
       <figure className="project-media-figure"><FocusDemo/><figcaption>A browser simulation of Recall's camera focus check, using a drawn face rather than a real one. In the extension, MediaPipe Face Landmarker finds 478 face landmarks and eye-blink scores in each webcam frame. Recall reduces them to head turn (yaw), head tilt (pitch) and blink, and the sliders here stand in for those values. The classification uses the same thresholds as the extension. Press Play scenario to watch a short session, or drag the sliders yourself</figcaption></figure>
@@ -85,11 +98,12 @@ export function RecallReport() {
     </section>
 
     <section className="telemetry-validation"><h2>How a Recall AI request works</h2><ol className="telemetry-flow">
-      <li><span>The extension sends the question, the relevant note passages and any pasted screenshot, shrunk to a small JPEG in the browser, along with the user's Supabase sign-in token.</span></li>
+      <li><span>The extension searches the notes by meaning and by keyword, and keeps the best matches.</span></li>
+      <li><span>It sends the question, those notes and any pasted screenshot, shrunk to a small JPEG in the browser, along with the user's Supabase sign-in token.</span></li>
       <li><span>The Edge Function checks the token with Supabase Auth and turns away guests and signed-out users.</span></li>
       <li><span>It records the request against the user's daily limit in PostgreSQL and refuses anything over the limit or too large.</span></li>
       <li><span>It forwards the request to Groq with the server-side key, choosing the vision model when there is a picture.</span></li>
-      <li><span>In a quiz, the extension checks the reply and throws it away if it would reveal the answer, then shows the hint along with the note lines it used.</span></li>
+      <li><span>In a quiz, the extension checks the reply and throws it away if it would reveal the answer, then shows the hint. Other replies are shown with the notes they cite.</span></li>
     </ol></section>
 
     <section className="telemetry-validation"><h2>What I learned</h2>
