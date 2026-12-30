@@ -95,6 +95,7 @@ export function RecallReport() {
     <section className="telemetry-validation"><h2>Security</h2>
       <p>Recall stores people's notes and calls a paid AI API, so I treated every request as untrusted and checked it on the server, not only in the extension.</p>
       <ul className="telemetry-task-list">{security.map(([name, text]) => <li key={name}><strong>{name}:</strong> {text}</li>)}</ul>
+      <p>The <a className="recall-text-link" href="/recall-privacy.html" target="_blank" rel="noreferrer">Recall privacy policy</a> lists what is saved, what is sent to other services and how to delete it.</p>
     </section>
 
     <section className="telemetry-validation"><h2>How a Recall AI request works</h2><ol className="telemetry-flow">

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recall privacy policy</title>
+  <meta name="description" content="What the Recall Chrome extension saves, what it sends to other services and how to delete it.">
+  <link rel="canonical" href="https://aidenzhang.vercel.app/recall-privacy.html">
+  <style>
+    :root { color-scheme: dark; }
+    body { margin: 0; background: #171717; color: #dcdcdc; font: 16px/1.7 'Segoe UI', system-ui, sans-serif; }
+    main { max-width: 680px; margin: 0 auto; padding: 48px 20px 72px; }
+    h1 { margin: 0 0 4px; color: #fff; font-size: 30px; line-height: 1.25; }
+    h2 { margin: 36px 0 8px; color: #fff; font-size: 20px; }
+    p { margin: 0 0 12px; }
+    ul { margin: 0; padding-left: 22px; }
+    li { margin-bottom: 8px; }
+    a { color: #e58fa8; }
+    .date { color: #a0a0a0; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Recall privacy policy</h1>
+  <p class="date">Last updated December 29, 2026</p>
+  <p>Recall is a Chrome extension for studying your own notes. It is a student project made by Aiden Zhang. This page says what it saves, what it sends to other services and how to delete it.</p>
+
+  <h2>What is saved to your account</h2>
+  <ul>
+    <li><strong>Sign-in details.</strong> Your email address. If you sign in with Google, also the name and profile picture Google shares. Recall does not see your Google password and cannot read your Gmail, Drive or other Google data.</li>
+    <li><strong>Your profile,</strong> if you fill it in: name, short bio, school, level, subjects, study goal and exam date.</li>
+    <li><strong>Your study data.</strong> Notes, chats with small previews of pictures you add, quiz results, flashcards, focus history and your list of blocked sites.</li>
+    <li><strong>Search data.</strong> Sets of numbers made from your notes, so questions can be matched to them by meaning.</li>
+    <li><strong>A daily count</strong> of your AI requests, used for the daily limit.</li>
+  </ul>
+  <p>In guest mode, none of this is saved.</p>
+
+  <h2>Services Recall uses</h2>
+  <ul>
+    <li><strong>Supabase</strong> stores accounts and study data, and runs the notes search.</li>
+    <li><strong>Google</strong> handles sign-in if you choose it. The face model for camera focus is also downloaded from Google. Your video is not sent.</li>
+    <li><strong>Groq</strong> runs the AI. When you use an AI feature, your question, the parts of your notes it needs and any screenshot you add are sent to Groq. If Groq is unavailable, the same request may go to Hugging Face instead.</li>
+  </ul>
+  <p>Each service handles data under its own privacy policy. Please don't put passwords or other sensitive information in your notes or chats.</p>
+
+  <h2>Camera and website blocking</h2>
+  <p>Camera focus is optional and off until you turn it on. Video is checked on your computer and is never saved or sent. The site blocker uses Chrome's own blocking rules and does not record the sites you visit.</p>
+
+  <h2>What Recall does not do</h2>
+  <p>Recall has no ads. It does not sell your data, use it for advertising or train AI models with it. Other users cannot see your data. As the person who runs Recall, I can access the database to keep it working or to handle a request from you.</p>
+
+  <h2>On your device</h2>
+  <p>Recall keeps you signed in by storing a sign-in token in the extension. Chrome also keeps the active blocking rules. Signing out removes the token, and removing the extension removes both.</p>
+
+  <h2>Deleting your data</h2>
+  <p>You can change or remove your notes in Recall at any time. To delete your account and everything saved with it, email <a href="mailto:recallstudy.noreply@gmail.com">recallstudy.noreply@gmail.com</a> from the address you signed up with. The address says "noreply", but it is a real inbox.</p>
+
+  <h2>Changes and questions</h2>
+  <p>If this policy changes, the new version will be on this page with a new date. For questions, use the same email address.</p>
+  <p><a href="/">Back to Aiden Zhang's website</a></p>
+</main>
+</body>
+</html>

@@ -8,3 +8,4 @@
 .recall-features dt{font-size:14px;font-weight:600;color:#f1e7ec;margin-bottom:6px}
 .recall-features dd{margin:0;font-size:13px;line-height:1.75;color:#c6b8bf}
 @media(max-width:767px){.recall-features{grid-template-columns:minmax(0,1fr)}.recall-shot-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.recall-text-link{text-decoration:underline;text-underline-offset:3px}
