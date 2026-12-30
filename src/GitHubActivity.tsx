@@ -39,13 +39,17 @@ export function GitHubActivity({ username, profileUrl }: { username: string; pro
     return cols
   }, [data])
 
-  const monthLabels = useMemo(() => weeks.map((week, i) => {
-    const first = week.find(Boolean)
-    if (!first) return ''
-    const m = parse(first.date).getMonth()
-    const prev = i > 0 ? weeks[i - 1].find(Boolean) : null
-    return !prev || parse(prev.date).getMonth() !== m ? MONTHS[m] : ''
-  }), [weeks])
+  const monthLabels = useMemo(() => {
+    const labels = weeks.map((week, i) => {
+      const first = week.find(Boolean)
+      if (!first) return ''
+      const m = parse(first.date).getMonth()
+      const prev = i > 0 ? weeks[i - 1].find(Boolean) : null
+      return !prev || parse(prev.date).getMonth() !== m ? MONTHS[m] : ''
+    })
+    // Skip a label when the next month starts within two columns, or the two would overlap.
+    return labels.map((m, i) => labels[i + 1] || labels[i + 2] ? '' : m)
+  }, [weeks])
 
   function show(day: Day, cell: HTMLElement) {
     const box = boxRef.current
