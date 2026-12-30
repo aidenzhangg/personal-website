@@ -1,3 +1,4 @@
+import { MotorDemo } from './MotorDemo'
 import './BedsideReport.css'
 import './MotorControllerReport.css'
 
@@ -22,6 +23,8 @@ export function MotorControllerReport() {
         <video controls muted loop playsInline preload="none" width={1280} height={720} poster={`${base}/speed-control-poster.jpg`} aria-label="The motor turning a small tape flag at 30 RPM twice, then at 120 RPM"><source src={`${base}/speed-control-demo.mp4`} type="video/mp4"/>Your browser does not support this video. <a href={`${base}/speed-control-demo.mp4`}>Open the demo clip</a></video>
         <figcaption>The tuned controller running the motor at 30 RPM twice, then at 120 RPM. The tape flag shows the shaft turning</figcaption>
       </figure>
+      <h2>Try the controller</h2>
+      <figure className="project-media-figure"><MotorDemo/><figcaption>A browser simulation, not a recording. It uses the same PI math as the firmware on a simulated motor fitted to my no-load recordings. The effect of the weight is an estimate from one real lift with fixed power, and the real lift with speed control is still to come</figcaption></figure>
       <h2>Tuning on the real motor</h2>
       <Photo file="speed-tuning.png" alt="Two graphs of motor speed against time for steps to 30 and 120 RPM. The tuned controller reaches each target sooner than the starting gains, and does not overshoot at 30 RPM" caption="Measured speed before and after tuning, with no load. The 30 RPM graph shows the worse of two runs with the starting gains" width={1430} height={559}/>
       <p className="motor-result-note">Each graph shows the motor starting from rest and being asked for one speed. A good controller gets there quickly, does not go far past the target, and then stays there. The starting gains were too gentle, so the motor took a while to reach 120 RPM. At 30 RPM the motor needs very little power, so friction can hold it still at first. The power builds up until it breaks free, and then it jumps past the target. Stronger gains fixed both problems in my runs.</p>
@@ -58,7 +61,7 @@ export function MotorControllerReport() {
 
     <section className="telemetry-validation"><h2>Keeping the loop on time</h2><p>The control code has to finish well within its millisecond, so it never waits for anything. Sending text over USB can take an unpredictable amount of time, so the loop does not print. It puts each sample in a queue, and the main program sends them when it has time. If the queue ever fills up, the sample is dropped and counted, and the motor control carries on.</p><p>The firmware also watches for problems. If it pushes hard for half a second and the motor does not move, or moves the wrong way, it cuts the power. That covers a jammed shaft or an unplugged encoder. I have checked this in the automated tests, but not yet on the real motor.</p></section>
 
-    <section className="telemetry-validation"><h2>Testing without the motor</h2><p>The control code is kept separate from the hardware code, so the same C files can also run on a computer against a simulated motor. The tests cover the encoder decoding, the controller limits, serial commands and fault handling. They run on GitHub with every push. The simulated motor is only for finding bugs, and every result on this page comes from the real one.</p></section>
+    <section className="telemetry-validation"><h2>Testing without the motor</h2><p>The control code is kept separate from the hardware code, so the same C files can also run on a computer against a simulated motor. The tests cover the encoder decoding, the controller limits, serial commands and fault handling. They run on GitHub with every push. The simulated motor is only for finding bugs, and every result on this page comes from the real one, apart from the interactive demo.</p></section>
 
     <section className="telemetry-validation"><h2>Choosing the settings from data</h2><p>The firmware works out speed by counting encoder pulses over a short window. On one recording at about 49 RPM, a 20 ms window halved the jumpiness of a 10 ms window, from 1.9 to 1.0 RPM, for about 5 ms of extra delay, so I use 20 ms. I then compared four pairs of PI gains over 19 short runs. Weaker gains sometimes left the motor stuck at the start of a 30 RPM run, and it overshot once it broke free. The pair I kept started cleanly five times out of five, and it cut the 2% settling time at 120 RPM from 0.85 s to 0.31 s.</p></section>
 
