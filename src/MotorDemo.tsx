@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { MotorFront, MotorSide } from './MotorDrawing'
 import './MotorDemo.css'
 
 type Mode = 'speed' | 'fixed'
@@ -77,7 +78,7 @@ class Motor {
   view(): View {
     const recent = this.samples.slice(-10)
     const mean = (key: 'rpm' | 'duty') => recent.length ? recent.reduce((sum, s) => sum + s[key], 0) / recent.length : 0
-    return { rpm: mean('rpm'), duty: mean('duty'), angle: this.counts / COUNTS_PER_TURN * 360 % 360, samples: [...this.samples] }
+    return { rpm: mean('rpm'), duty: mean('duty'), angle: this.counts / COUNTS_PER_TURN * 360, samples: [...this.samples] }
   }
 }
 
@@ -130,34 +131,10 @@ export function MotorDemo() {
   const restart = () => { motorRef.current = new Motor(); setPlaying(true) }
 
   const { mode, target, grams, gains } = settings
-  const bag = grams === 44 ? 34 : 26
   const choice = (label: string, on: boolean, pick: () => void) => <button key={label} type="button" className={on ? 'md-on' : ''} aria-pressed={on} onClick={pick}>{label}</button>
 
   return <div className="motor-demo" ref={rootRef}>
-    <div className="md-top">
-      <svg className="md-motor" viewBox="0 0 200 200" role="img" aria-label={`Motor spool with ${grams ? `a ${grams} gram weight on a thread` : 'no weight'}`}>
-        <rect className="md-body" x="52" y="30" width="96" height="84" rx="12"/>
-        <circle className="md-face" cx="100" cy="72" r="33"/>
-        {grams > 0 && <g>
-          <line className="md-thread" x1="122" y1="72" x2="122" y2="146" strokeDashoffset={view.angle / 360 * 24}/>
-          <path className="md-bag" d={`M122 146 l${-bag / 2} 12 v${bag - 4} h${bag} v${4 - bag} Z`}/>
-          <text className="md-grams" x={122 + bag / 2 + 6} y="172">{grams} g</text>
-        </g>}
-        <g transform={`rotate(${view.angle.toFixed(1)} 100 72)`}>
-          <circle className="md-spool" cx="100" cy="72" r="22"/>
-          <path className="md-flag" d="M97 72 V28 H115 V44 H103 V72 Z"/>
-          <circle className="md-shaft" cx="100" cy="72" r="5"/>
-        </g>
-      </svg>
-      <svg className="md-plot" viewBox="0 0 480 190" role="img" aria-label="Graph of the last five seconds of motor speed and power">
-        {[0, 60, 120, 180, 240].map(v => <g key={v}><line className="md-grid" x1={X0} x2={X1} y1={rpmY(v)} y2={rpmY(v)}/><text x={X0 - 6} y={rpmY(v) + 3.5} textAnchor="end">{v}</text></g>)}
-        <polyline className="md-line-power" points={line(view.samples, s => Y1 - (Y1 - Y0) * s.duty)}/>
-        <polyline className="md-line-target" points={line(view.samples, s => rpmY(s.target))}/>
-        <polyline className="md-line-speed" points={line(view.samples, s => rpmY(s.rpm))}/>
-        <text x={X0} y="182">5 s ago</text><text x={X1} y="182" textAnchor="end">now</text>
-      </svg>
-    </div>
-    <div className="md-legend"><span className="md-key-speed">Speed (RPM)</span><span className="md-key-target">Target</span><span className="md-key-power">Power (full height is 100%)</span></div>
+    <div className="md-stage"><MotorSide angle={view.angle} grams={grams}/><MotorFront angle={view.angle} grams={grams}/></div>
 
     <dl className="md-stats">
       <div><dt>Speed</dt><dd>{Math.round(view.rpm)} RPM</dd></div>
@@ -173,5 +150,14 @@ export function MotorDemo() {
       <label><span>Target speed</span><input type="range" min="30" max="210" step="10" value={target} aria-valuetext={`${target} RPM`} onChange={e => change({ target: Number(e.target.value) })}/></label>
       <div className="md-actions"><button type="button" onClick={restart}>Restart from a stop</button><button type="button" onClick={() => setPlaying(p => !p)}>{playing ? 'Pause' : 'Play'}</button></div>
     </div>
+
+    <svg className="md-plot" viewBox="0 0 480 190" role="img" aria-label="Graph of the last five seconds of motor speed and power">
+      {[0, 60, 120, 180, 240].map(v => <g key={v}><line className="md-grid" x1={X0} x2={X1} y1={rpmY(v)} y2={rpmY(v)}/><text x={X0 - 6} y={rpmY(v) + 3.5} textAnchor="end">{v}</text></g>)}
+      <polyline className="md-line-power" points={line(view.samples, s => Y1 - (Y1 - Y0) * s.duty)}/>
+      <polyline className="md-line-target" points={line(view.samples, s => rpmY(s.target))}/>
+      <polyline className="md-line-speed" points={line(view.samples, s => rpmY(s.rpm))}/>
+      <text x={X0} y="182">5 s ago</text><text x={X1} y="182" textAnchor="end">now</text>
+    </svg>
+    <div className="md-legend"><span className="md-key-speed">Speed (RPM)</span><span className="md-key-target">Target</span><span className="md-key-power">Power (full height is 100%)</span></div>
   </div>
 }

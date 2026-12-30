@@ -1,15 +1,16 @@
 .motor-demo{background:#0c0c0c;border:1px solid #50303e;border-radius:6px;padding:18px;color:#e8dde2}
-.md-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.3fr);gap:18px;align-items:center}
-.md-top svg{display:block;width:100%;height:auto}
-.md-body{fill:#2b2629;stroke:#4a3c44}
-.md-face{fill:#1a1719;stroke:#4a3c44}
-.md-spool{fill:#cfc3c9}
-.md-flag{fill:#ff5a6e}
-.md-shaft{fill:#1a1719}
-.md-thread{stroke:#e8dde2;stroke-width:2;stroke-dasharray:8 4}
-.md-bag{fill:#e0b04a;stroke:#8a6a24}
-.md-grams{fill:#f0d9a0;font-size:13px;font-weight:600}
-.md-plot{background:#0a090a;border-radius:4px}
+.md-stage{display:grid;grid-template-columns:minmax(0,480fr) minmax(0,220fr);background:#191618;border-radius:5px;overflow:hidden}
+.md-stage svg,.md-plot{display:block;width:100%;height:auto}
+.md-front{border-left:1px solid #33292e}
+.md-flag{fill:#ff5a6e;stroke:#ffb3bd}
+.md-flag-back{fill:#a93546;stroke:#c25a68}
+.md-thread{stroke:#fff;stroke-width:2.6;stroke-dasharray:9 5}
+.md-bag{fill:#ffffff1f;stroke:#cfc3c9;stroke-width:1.5}
+.md-coin{fill:#c9ced1;stroke:#5c6165;stroke-width:.8}
+.md-grams{fill:#fff;font-size:17px;font-weight:600}
+.md-labels path{stroke:#8f7f87}.md-labels text{fill:#e8dde2;font-size:14px;text-anchor:middle}
+.md-view-name{fill:#bca9b3;font-size:14px}
+.md-plot{background:#0a090a;border-radius:4px;margin-top:18px}
 .md-plot text{fill:#a89aa1;font-size:11px}
 .md-grid{stroke:#241b1f}
 .md-plot polyline{fill:none;stroke-linejoin:round}
@@ -31,4 +32,4 @@
 .md-controls button:hover{background:#1f1f1f}
 .md-controls button.md-on{background:#911e2b;color:#fff;box-shadow:0 0 0 1px #c23a4c inset}
 .md-controls input{flex:1 1 150px;max-width:320px;accent-color:#d14b5d}
-@media (max-width:700px){.motor-demo{padding:14px}.md-top{grid-template-columns:minmax(0,1fr)}.md-motor{max-width:190px;margin:0 auto}.md-controls span{width:100%}.md-stats{gap:6px}.md-stats div{padding:8px}.md-stats dd{font-size:16px}.md-plot text{font-size:14px}}
+@media (max-width:700px){.md-stage{grid-template-columns:minmax(0,1fr)}.md-front{display:none!important}.motor-demo{padding:14px}.md-labels text{font-size:16px}.md-controls span{width:100%}.md-stats{gap:6px}.md-stats div{padding:8px}.md-stats dd{font-size:16px}.md-plot text{font-size:14px}}
