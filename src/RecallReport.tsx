@@ -33,7 +33,7 @@ const stack = [
   ['Computer vision', 'MediaPipe Face Landmarker running as WebAssembly in the browser'],
   ['Files', 'pdf.js to read PDFs and jsPDF to write them, both in the browser'],
   ['Backend', 'Java 21, Spring Boot, JDBC with HikariCP, PDFBox, Maven, PostgreSQL'],
-  ['Testing and CI', '91 Node tests and 36 JUnit tests, ESLint and GitHub Actions on every push'],
+  ['Testing and CI', '92 Node tests and 36 JUnit tests, ESLint and GitHub Actions on every push'],
 ]
 
 const security = [
@@ -61,7 +61,7 @@ export function RecallReport() {
     </section>
 
     <section className="telemetry-validation"><h2>Implementation and validation</h2>
-      <p>The project has 127 automated tests: 91 Node tests for extension logic and 36 JUnit tests for the Java backend. Practice supports four question types, and the AI gateway enforces a 200-request daily limit per user while keeping the provider key entirely on the server.</p>
+      <p>The project has 128 automated tests: 92 Node tests for extension logic and 36 JUnit tests for the Java backend. Practice supports four question types, and the AI gateway enforces a 200-request daily limit per user while keeping the provider key entirely on the server.</p>
       <p>PostgreSQL row-level security covers all four operations on saved notes and progress: select, insert, update and delete. The Java backend uses parameterized SQL and PBKDF2 password hashing with 210,000 iterations. For camera focus, 478 MediaPipe face landmarks feed four attention states, using yaw and pitch thresholds of 0.2 and 0.24 alongside blink scores.</p>
     </section>
 

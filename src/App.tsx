@@ -51,7 +51,7 @@ const projectOutcomes: Record<string, string> = {
 }
 const skillIcons: Record<string, string> = {
  Arduino: 'arduino', STM32: 'stmicroelectronics', STM32CubeMX: 'stmicroelectronics',
- Supabase: 'supabase', MediaPipe: 'mediapipe',
+ Supabase: 'supabase', pgvector: 'postgresql', MediaPipe: 'mediapipe',
  C: 'c', Go: 'go', 'PL/SQL': 'oracle', 'Spring MVC': 'spring', 'Hibernate/JPA': 'hibernate', JSON: 'json', YOLO: 'yolo', Bitbucket: 'bitbucket', Maven: 'maven', Gradle: 'gradle', Postman: 'postman', JUnit: 'junit', AWS: 'amazonwebservices', Azure: 'azure', GCP: 'googlecloud', Databricks: 'databricks', Spark: 'apachespark', Oracle: 'oracle', 'SQL Server': 'microsoftsqlserver', MongoDB: 'mongodb',
  Java: 'java', Python: 'python', 'C++': 'cplusplus', SQL: 'azuresqldatabase', HTML: 'html5', CSS: 'css3', TypeScript: 'typescript', JavaScript: 'javascript',
  React: 'react', 'Spring Boot': 'spring', PyTorch: 'pytorch', TensorFlow: 'tensorflow', 'scikit-learn': 'scikitlearn', OpenCV: 'opencv', 'ROS 2': 'ros', pandas: 'pandas', NumPy: 'numpy',
@@ -67,6 +67,14 @@ function SkillIcon({ name }: { name: string }) {
     'REST APIs': 'M8 4 2 12l6 8m8-16 6 8-6 8M14 3l-4 18',
     'CI/CD': 'M8 7a5 5 0 1 0 0 10c4 0 4-10 8-10a5 5 0 1 1 0 10c-4 0-4-10-8-10Z',
     RAG: 'M3 4h7v14H3V4Zm11 0h7v14h-7V4ZM6 8h1m-1 4h1m10-4h1m-1 4h1M10 11h4m-2-2 2 2-2 2',
+    LLMs: 'M3 4h18v12H9l-6 5V4Zm9 2 1.2 2.8L16 10l-2.8 1.2L12 14l-1.2-2.8L8 10l2.8-1.2L12 6Z',
+    CMake: 'M12 3 2 20h20L12 3Zm0 0v10M2 20l10-7 10 7',
+    'Raspberry Pi Pico 2': 'M6 6h12v12H6V6Zm3-4v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4',
+    'Pico SDK': 'M6 6h12v12H6V6Zm3-4v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4M9 9h6v6H9V9Z',
+    PWM: 'M2 17h3V7h7v10h4V7h2v10h4',
+    'GPIO Interrupts': 'M2 17h6V7h6M18 3v10m0 4v1',
+    'PID Control': 'M3 3v18h18M3 9h18M3 21c3 0 4-15 7-15s2 5 5 5 2-2 6-2',
+    'Logic Analyzer': 'M2 8h4V4h5v4h4V4h7M2 18h7v-4h4v4h9',
     Marketing: 'M3 20h18M6 16v-4m6 4V9m6 7V5M4 8l6-4 5 2 5-4',
     'Public speaking': 'm3 9 13-5v16L3 15V9Zm0 0v6h5l2 6h3l-2-7m8-6 3-2m-3 10 3 2',
     Innovation: 'M9 18h6m-6 3h6M8 14a6 6 0 1 1 8 0l-1 3H9l-1-3Z',
