@@ -19,7 +19,6 @@
   line-height: 1.75;
   color: #e7dce3;
 }
-.project-overview p + p { margin-top: 18px; }
 @media (max-width: 767px) {
   .project-screen > .project-overview { margin: 24px 0 28px; }
   .project-overview h2 { font-size: 24px; }
