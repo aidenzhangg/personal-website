@@ -47,7 +47,7 @@ const projectOutcomes: Record<string, string> = {
  'Autonomous Robot Navigation & LiDAR Mapping - WATonomous': 'LiDAR mapping and obstacle navigation in simulation',
  'Closed-Loop DC Motor Controller': 'Holds a motor at the speed you ask for, settling at 120 RPM in 0.31 s with no load',
  'Bedside Patient Monitoring System': 'Live BPM display that clears when a finger is removed',
- 'IMU Exercise Band': 'Wearable that streams joint angle and heart rate at 20 Hz to count reps, flag short reps and coach cardio zones',
+ 'IMU Exercise Band': 'Wearable rep tracker with a React app that counts reps from Arduino sensor data streamed at 20 Hz',
 }
 const skillIcons: Record<string, string> = {
  Arduino: 'arduino', STM32: 'stmicroelectronics', STM32CubeMX: 'stmicroelectronics',
