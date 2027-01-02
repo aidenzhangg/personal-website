@@ -27,13 +27,13 @@ const features = [
 const stack = [
   ['Extension', 'React 19, TypeScript, Vite, Chrome Manifest V3 (side panel, storage, declarativeNetRequest, identity)'],
   ['AI', 'A Supabase Edge Function (Deno) calling Groq: gpt-oss-120b for text and a vision model for screenshots, with Chrome\'s on-device Gemini Nano and rule-based code as fallbacks'],
-  ['Notes search (RAG)', 'gte-small embeddings made in a second Edge Function and stored with pgvector, merged with keyword search by reciprocal rank fusion'],
+  ['Notes search (RAG)', 'gte-small embeddings made in a second Edge Function and stored with pgvector, combined with keyword search and re-ranked by a logistic regression trained in Python with scikit-learn'],
   ['Accounts and data', 'Supabase Auth (email and Google), PostgreSQL with row-level security'],
   ['Google sign-in', 'An OAuth 2.0 client connected to Supabase and Chrome\'s identity API'],
   ['Computer vision', 'MediaPipe Face Landmarker running as WebAssembly in the browser'],
   ['Files', 'pdf.js to read PDFs and jsPDF to write them, both in the browser'],
   ['Backend', 'Java 21, Spring Boot, JDBC with HikariCP, PDFBox, Maven, PostgreSQL'],
-  ['Testing and CI', '92 Node tests and 36 JUnit tests, ESLint and GitHub Actions on every push'],
+  ['Testing and CI', '97 Node tests and 36 JUnit tests, ESLint and GitHub Actions on every push'],
 ]
 
 const security = [
@@ -61,7 +61,7 @@ export function RecallReport() {
     </section>
 
     <section className="telemetry-validation"><h2>Implementation and validation</h2>
-      <p>The project has 128 automated tests: 92 Node tests for extension logic and 36 JUnit tests for the Java backend. Practice supports four question types, and the AI gateway enforces a 200-request daily limit per user while keeping the provider key entirely on the server.</p>
+      <p>The project has 133 automated tests: 97 Node tests for extension logic and 36 JUnit tests for the Java backend. Practice supports four question types, and the AI gateway enforces a 200-request daily limit per user while keeping the provider key entirely on the server.</p>
       <p>PostgreSQL row-level security covers all four operations on saved notes and progress: select, insert, update and delete. The Java backend uses parameterized SQL and PBKDF2 password hashing with 210,000 iterations. For camera focus, 478 MediaPipe face landmarks feed four attention states, using yaw and pitch thresholds of 0.2 and 0.24 alongside blink scores.</p>
     </section>
 
@@ -71,12 +71,14 @@ export function RecallReport() {
       <p>Recall AI answers with retrieval-augmented generation (RAG): it finds the parts of the notes that fit a question, then gives only those to the model. The first version matched keywords, so "how do plants make their own food?" missed a note about photosynthesis. Now it also searches by meaning.</p>
       <ul className="telemetry-task-list">
         <li><strong>Splitting:</strong> notes are cut into pieces of a few sentences at paragraph and page breaks. After an edit, only the pieces that changed are processed again.</li>
-        <li><strong>Two searches:</strong> embeddings find notes that mean the same thing in different words, and keywords catch exact terms and formulas. Reciprocal rank fusion merges the two lists by position, because their scores are not comparable.</li>
+        <li><strong>Two searches:</strong> embeddings find notes that mean the same thing in different words, and keywords catch exact terms and formulas.</li>
+        <li><strong>Re-ranking:</strong> a logistic regression trained with scikit-learn scores each piece on how close its meaning is, how far it trails the best match, and how many keywords it shares. Only likely answers are kept. Its weights are saved in the extension, so it runs in the browser without Python.</li>
         <li><strong>Follow-ups:</strong> "why does that happen?" is searched together with the question before it.</li>
         <li><strong>Citations:</strong> the model cites the notes it used, and Recall removes any citation to a note that does not exist. Pieces that score too low are left out, so an unrelated question shows no source.</li>
         <li><strong>Fallback:</strong> guests, and anyone whose search request fails, still get the keyword search.</li>
       </ul>
-      <p>I compared both versions on a test set of 22 questions, most of them worded differently from the notes. The right note was in the top three for 22 of 22, up from 6 of 22 with keywords alone, and five off-topic questions correctly found nothing. The set is small and favours reworded questions, so it shows what changed rather than accuracy in everyday use.</p>
+      <p>I first compared keyword search with the combined search on a test set of 22 questions, most of them worded differently from the notes. The right note was in the top three for 22 of 22, up from 6 of 22 with keywords alone, and five off-topic questions correctly found nothing. The set is small and favours reworded questions, so it shows what changed rather than accuracy in everyday use.</p>
+      <p>The re-ranker was trained on seven subjects and tested on two others, with 28 questions that each have one right note. Compared with the fixed similarity cutoff and rank fusion used before, irrelevant passages fell from 5.00 to 0.75 per question in long notes (85% fewer) and from 3.39 to 0.39 in short ones, while the right note stayed in the top three for 27 of 28. It still cannot tell when a question fits the subject but is not covered by the notes. The questions were written for this project, not collected from students.</p>
     </section>
 
     <section className="project-photo-section project-media-section" aria-label="Camera focus demo"><h2>Interactive camera focus demo</h2>
@@ -109,7 +111,7 @@ export function RecallReport() {
 
     <section className="telemetry-validation"><h2>What I learned</h2>
       <p>This was my first project where I owned everything from the UI to the database. I learned to design PostgreSQL tables around row-level security, keep secrets on the server, and set up Google sign-in through OAuth. I also learned to work within Chrome's extension permissions and run computer vision in the browser. I wrote the core logic as pure functions (gaze classification, hint redaction, review scheduling and PDF parsing) so it could be tested without a browser, and GitHub Actions runs the tests, lint and build on every push.</p>
-      <p>Nothing here was trained by me. The language models and Face Landmarker are pretrained, and Recall never uses notes or camera frames to train anything. Generated questions and AI feedback still need checking against the original course material.</p>
+      <p>The only model trained for Recall is the small search re-ranker. The language models, the embedding model and Face Landmarker are pretrained, and Recall never uses notes or camera frames to train anything. Generated questions and AI feedback still need checking against the original course material.</p>
     </section>
   </section>
 }
