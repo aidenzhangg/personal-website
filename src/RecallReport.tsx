@@ -48,11 +48,32 @@ const security = [
   ['Privacy', 'Camera frames are processed in memory and never stored or sent. The site blocker uses Chrome\'s blocking rules and does not record browsing history.'],
 ]
 
+const highlights = [
+  ['85%', 'fewer irrelevant passages sent to the AI, in tests on long notes'],
+  ['22 of 22', 'test questions found the right note in the top three, up from 6'],
+  ['133', 'automated tests: 97 Node and 36 JUnit, run on every push'],
+  ['7', 'people used Recall'],
+]
+
+const searchSteps = [
+  ['Split', 'Notes are cut into pieces of a few sentences. After an edit, only the changed pieces are processed again.'],
+  ['Search twice', 'Embeddings find the same idea in different words. Keywords catch exact terms and formulas.'],
+  ['Re-rank', 'A logistic regression trained with scikit-learn keeps only the pieces likely to answer the question.'],
+  ['Answer and cite', 'The AI reads those pieces and cites them. Citations to notes that do not exist are removed.'],
+]
+
+// Irrelevant passages sent per question: the earlier fixed rule against the re-ranker, on subjects kept out of training.
+const comparison = [
+  { name: 'Long notes', before: 5, after: .75 },
+  { name: 'Short notes', before: 3.39, after: .39 },
+]
+
 export function RecallReport() {
-  return <section className="telemetry-report" aria-label="Recall project report">
+  return <section className="telemetry-report recall-report" aria-label="Recall project report">
+    <dl className="recall-highlights">{highlights.map(([value, text]) => <div key={value}><dt>{text}</dt><dd>{value}</dd></div>)}</dl>
+
     <section className="project-photo-section project-media-section" aria-label="Recall screenshots"><h2>Screens</h2>
-      <div className="recall-shot-grid">{shots.map(shot => <figure key={shot.file}><a href={`/projects/recall/${shot.file}`} target="_blank" rel="noreferrer" aria-label={`Open ${shot.title.toLowerCase()} screenshot`}><img src={`/projects/recall/${shot.file}`} alt={`Recall ${shot.title}: ${shot.caption}`} width="840" height="1680" loading="lazy"/></a><figcaption><strong>{shot.title}</strong>{shot.caption}</figcaption></figure>)}</div>
-      <figure className="project-media-figure"><a href="/projects/recall/08-blocked-page.png" target="_blank" rel="noreferrer" aria-label="Open blocked page screenshot"><img src="/projects/recall/08-blocked-page.png" alt="Chrome refusing to open www.instagram.com because it was blocked by the Recall extension" width="1357" height="915" loading="lazy"/></a><figcaption>With blocking on, Chrome stops instagram.com before the page loads. Every request to a blocked domain is refused, so sites like YouTube that load from their own cache can't fetch any content either</figcaption></figure>
+      <div className="recall-shots" role="group" aria-label="Screenshots, scroll sideways for more" tabIndex={0}>{shots.map(shot => <figure key={shot.file}><a href={`/projects/recall/${shot.file}`} target="_blank" rel="noreferrer" aria-label={`Open ${shot.title.toLowerCase()} screenshot`}><img src={`/projects/recall/${shot.file}`} alt={`Recall ${shot.title}: ${shot.caption}`} width="840" height="1680" loading="lazy"/></a><figcaption><strong>{shot.title}</strong>{shot.caption}</figcaption></figure>)}</div>
     </section>
 
     <section className="telemetry-validation"><h2>Why I built this</h2>
@@ -60,31 +81,21 @@ export function RecallReport() {
       <p>Recall puts my course material, practice questions and guidance in one Chrome side panel. When I get stuck, it gives me hints so I can take the next step myself. It also points me to Wikipedia, Khan Academy, YouTube and MIT OpenCourseWare searches, so asking for help leads to more research instead of a copied answer.</p>
     </section>
 
-    <section className="telemetry-validation"><h2>Implementation and validation</h2>
-      <p>The project has 133 automated tests: 97 Node tests for extension logic and 36 JUnit tests for the Java backend. Practice supports four question types, and the AI gateway enforces a 200-request daily limit per user while keeping the provider key entirely on the server.</p>
-      <p>PostgreSQL row-level security covers all four operations on saved notes and progress: select, insert, update and delete. The Java backend uses parameterized SQL and PBKDF2 password hashing with 210,000 iterations. For camera focus, 478 MediaPipe face landmarks feed four attention states, using yaw and pitch thresholds of 0.2 and 0.24 alongside blink scores.</p>
-    </section>
-
-    <section className="telemetry-validation"><h2>Features</h2><dl className="recall-features">{features.map(([name, text]) => <div key={name}><dt>{name}</dt><dd>{text}</dd></div>)}</dl></section>
-
     <section className="telemetry-validation"><h2>How the notes search works</h2>
-      <p>Recall AI answers with retrieval-augmented generation (RAG): it finds the parts of the notes that fit a question, then gives only those to the model. The first version matched keywords, so "how do plants make their own food?" missed a note about photosynthesis. Now it also searches by meaning.</p>
-      <ul className="telemetry-task-list">
-        <li><strong>Splitting:</strong> notes are cut into pieces of a few sentences at paragraph and page breaks. After an edit, only the pieces that changed are processed again.</li>
-        <li><strong>Two searches:</strong> embeddings find notes that mean the same thing in different words, and keywords catch exact terms and formulas.</li>
-        <li><strong>Re-ranking:</strong> a logistic regression trained with scikit-learn scores each piece on how close its meaning is, how far it trails the best match, and how many keywords it shares. Only likely answers are kept. Its weights are saved in the extension, so it runs in the browser without Python.</li>
-        <li><strong>Follow-ups:</strong> "why does that happen?" is searched together with the question before it.</li>
-        <li><strong>Citations:</strong> the model cites the notes it used, and Recall removes any citation to a note that does not exist. Pieces that score too low are left out, so an unrelated question shows no source.</li>
-        <li><strong>Fallback:</strong> guests, and anyone whose search request fails, still get the keyword search.</li>
-      </ul>
-      <p>I first compared keyword search with the combined search on a test set of 22 questions, most of them worded differently from the notes. The right note was in the top three for 22 of 22, up from 6 of 22 with keywords alone, and five off-topic questions correctly found nothing. The set is small and favours reworded questions, so it shows what changed rather than accuracy in everyday use.</p>
-      <p>The re-ranker was trained on seven subjects and tested on two others, with 28 questions that each have one right note. Compared with the fixed similarity cutoff and rank fusion used before, irrelevant passages fell from 5.00 to 0.75 per question in long notes (85% fewer) and from 3.39 to 0.39 in short ones, while the right note stayed in the top three for 27 of 28. It still cannot tell when a question fits the subject but is not covered by the notes. The questions were written for this project, not collected from students.</p>
+      <p>When you ask a question, Recall finds the parts of your notes that answer it and gives only those to the AI. This is retrieval-augmented generation (RAG). The first version only matched keywords, so "how do plants make their own food?" missed a note about photosynthesis.</p>
+      <ol className="recall-steps">{searchSteps.map(([name, text]) => <li key={name}><strong>{name}</strong><span>{text}</span></li>)}</ol>
+      <figure className="recall-chart"><figcaption><strong>Irrelevant passages sent per question</strong><span>Lower is better</span></figcaption>
+        {comparison.map(({ name, before, after }) => <div className="recall-chart-group" key={name}><h3>{name}</h3>
+          {[['Before', before], ['With scikit-learn', after]].map(([label, value], i) => <div className={i ? 'recall-bar recall-bar-now' : 'recall-bar'} key={label}><span>{label}</span><i aria-hidden="true"><b style={{ width: `${Number(value) / 5 * 100}%` }}/></i><strong>{Number(value).toFixed(2)}</strong></div>)}</div>)}
+      </figure>
+      <p>The re-ranker was trained on seven subjects and tested on two others, with 28 questions that each have one right note. The right note stayed in the top three for 27 of 28, the same as before. An earlier set of 22 questions, most of them worded differently from the notes, found the right note in the top three every time, up from 6 with keywords alone.</p>
+      <p className="telemetry-scope">Both test sets are small and were written for this project, not collected from students. The search still cannot tell when a question fits the subject but is not covered by the notes.</p>
     </section>
 
     <section className="project-photo-section project-media-section" aria-label="Camera focus demo"><h2>Interactive camera focus demo</h2>
       <figure className="project-media-figure"><FocusDemo/><figcaption>A browser simulation of Recall's camera focus check, using a drawn face rather than a real one. In the extension, MediaPipe Face Landmarker finds 478 face landmarks and eye-blink scores in each webcam frame. Recall reduces them to head turn (yaw), head tilt (pitch) and blink, and the sliders here stand in for those values. The classification uses the same thresholds as the extension. Press Play scenario to watch a short session, or drag the sliders yourself</figcaption></figure>
       <ul className="telemetry-task-list">
-        <li><strong>Four states:</strong> looking at the screen, looking away (head turned or tilted past a threshold), eyes closed (blink score above 0.6) and no face.</li>
+        <li><strong>Four states:</strong> looking at the screen, looking away (head turned more than 0.2 or tilted more than 0.24 from your baseline), eyes closed (blink score above 0.6) and no face.</li>
         <li><strong>Calibration:</strong> the first few seconds of a forward-facing face set a personal baseline, so a webcam off to one side still works. After that, the baseline only learns from frames already on screen, so looking away never teaches it.</li>
         <li><strong>Timer rules:</strong> being away for more than two seconds counts as a look-away. At the chosen timeout (15 seconds to 2 minutes) it chimes and pauses. Two seconds back on screen resumes it, and paused time is not scored.</li>
         <li><strong>Stats:</strong> screen attention (time on screen divided by time tracked), look-away count, best unbroken streak and a strip of the last minute.</li>
@@ -92,22 +103,26 @@ export function RecallReport() {
       </ul>
     </section>
 
-    <section className="telemetry-validation"><h2>Tech stack</h2><dl className="recall-features recall-stack">{stack.map(([name, text]) => <div key={name}><dt>{name}</dt><dd>{text}</dd></div>)}</dl></section>
-
-    <section className="telemetry-validation"><h2>Security</h2>
-      <p>Recall stores people's notes and calls a paid AI API, so I treated every request as untrusted and checked it on the server, not only in the extension.</p>
-      <ul className="telemetry-task-list">{security.map(([name, text]) => <li key={name}><strong>{name}:</strong> {text}</li>)}</ul>
-      <p>The <a className="recall-text-link" href="/recall-privacy.html" target="_blank" rel="noreferrer">Recall privacy policy</a> lists what is saved, what is sent to other services and how to delete it.</p>
+    <section className="telemetry-validation"><h2>Features</h2><dl className="recall-features">{features.map(([name, text]) => <div key={name}><dt>{name}</dt><dd>{text}</dd></div>)}</dl>
+      <figure className="project-media-figure"><a href="/projects/recall/08-blocked-page.png" target="_blank" rel="noreferrer" aria-label="Open blocked page screenshot"><img src="/projects/recall/08-blocked-page.png" alt="Chrome refusing to open www.instagram.com because it was blocked by the Recall extension" width="1357" height="915" loading="lazy"/></a><figcaption>With blocking on, Chrome stops instagram.com before the page loads. Every request to a blocked domain is refused, so sites like YouTube that load from their own cache can't fetch any content either</figcaption></figure>
     </section>
 
-    <section className="telemetry-validation"><h2>How a Recall AI request works</h2><ol className="telemetry-flow">
+    <section className="telemetry-validation"><h2>Under the hood</h2>
+      <details className="recall-details"><summary>Tech stack</summary><dl className="recall-stack">{stack.map(([name, text]) => <div key={name}><dt>{name}</dt><dd>{text}</dd></div>)}</dl></details>
+      <details className="recall-details"><summary>Security and privacy</summary>
+        <p>Recall stores people's notes and calls a paid AI API, so every request is treated as untrusted and checked on the server, not only in the extension.</p>
+        <dl className="recall-stack">{security.map(([name, text]) => <div key={name}><dt>{name}</dt><dd>{text}</dd></div>)}</dl>
+        <p>The <a className="recall-text-link" href="/recall-privacy.html" target="_blank" rel="noreferrer">Recall privacy policy</a> lists what is saved, what is sent to other services and how to delete it.</p>
+      </details>
+      <details className="recall-details"><summary>How a Recall AI request works</summary><ol className="telemetry-flow">
       <li><span>The extension searches the notes by meaning and by keyword, and keeps the best matches.</span></li>
       <li><span>It sends the question, those notes and any pasted screenshot, shrunk to a small JPEG in the browser, along with the user's Supabase sign-in token.</span></li>
       <li><span>The Edge Function checks the token with Supabase Auth and turns away guests and signed-out users.</span></li>
       <li><span>It records the request against the user's daily limit in PostgreSQL and refuses anything over the limit or too large.</span></li>
       <li><span>It forwards the request to Groq with the server-side key, choosing the vision model when there is a picture.</span></li>
       <li><span>In a quiz, the extension checks the reply and throws it away if it would reveal the answer, then shows the hint. Other replies are shown with the notes they cite.</span></li>
-    </ol></section>
+    </ol></details>
+    </section>
 
     <section className="telemetry-validation"><h2>What I learned</h2>
       <p>This was my first project where I owned everything from the UI to the database. I learned to design PostgreSQL tables around row-level security, keep secrets on the server, and set up Google sign-in through OAuth. I also learned to work within Chrome's extension permissions and run computer vision in the browser. I wrote the core logic as pure functions (gaze classification, hint redaction, review scheduling and PDF parsing) so it could be tested without a browser, and GitHub Actions runs the tests, lint and build on every push.</p>
